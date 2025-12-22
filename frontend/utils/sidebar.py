@@ -3,6 +3,7 @@ import streamlit as st
 from utils.session_state import logout_user
 import os
 
+
 def show_sidebar():
     """
     Renderiza a sidebar comum a todas as páginas.
@@ -39,33 +40,29 @@ def show_sidebar():
         st.markdown("---")
         st.subheader("Navegação")
 
-        # Botão INÍCIO
-        # Se clicado, define a view como 'home' e vai para o main
+        # Botão INÍCIO - Agora força o retorno para o arquivo raiz
         if st.button("🏠 Início", use_container_width=True):
             st.session_state["current_view"] = "home"
-            st.switch_page("app.py")
+            st.switch_page("app.py") 
 
         # Botão CORREÇÃO
-        # Vai direto para o arquivo de request
         if st.button("📝 Nova Correção", use_container_width=True):
             st.session_state["current_view"] = "request"
-            st.switch_page("app.py")
+            st.switch_page("pages/request_page.py")
 
         if st.button("🔍 Minhas Análises", use_container_width=True):
             st.session_state["current_view"] = "analyses"
-            st.switch_page("app.py")
+            st.switch_page("pages/analysis_page.py")
 
         # Botão PERFIL
-        # Define view como 'profile' e vai para o main
         if st.button("👤 Meu Perfil", use_container_width=True):
             st.session_state["current_view"] = "profile"
-            st.switch_page("app.py")
+            st.switch_page("app.py") # <--- MESMO NOME DO ARQUIVO RAIZ
 
         # Botão SOBRE
-        # Define view como 'about' e vai para o main
         if st.button("ℹ️ Sobre", use_container_width=True):
             st.session_state["current_view"] = "about"
-            st.switch_page("app.py")
+            st.switch_page("app.py") # <--- MESMO NOME DO ARQUIVO RAIZ
 
         st.markdown("---")
         

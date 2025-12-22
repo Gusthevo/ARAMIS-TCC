@@ -8,7 +8,7 @@ from utils.sidebar import show_sidebar
 # -------------------------------------------------------------------------
 show_sidebar()
 if st.button("⬅ Voltar para lista"):
-    st.switch_page("pages/analisis_page.py")
+    st.switch_page("pages/analysis_page.py")
 
 # 🔥 pega a análise completa
 analysis = st.session_state.get("selected_analysis")

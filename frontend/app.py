@@ -23,37 +23,27 @@ cookies = get_cookie_manager()
 def show_home_page():
     """Página inicial redesenhada com foco em UX e hierarquia visual"""
 
-# ---------- BANNER DE AVISO ---------- #
-# Configure esta variável conforme necessário
-SHOW_WARNING = True  # Mude para False quando não precisar mais
-WARNING_MESSAGE = "<strong>Informação Importante</strong> - Os resultados obtidos pelos agentes podem não ser perfeitos, atente-se para ver se eles fazem sentido. Lembre-se, a intenção da ferramenta não é substituir o autor e seu estilo de escrita, mas ser um revisor aliado para aprimorar a escrita do TCC."
+    # ---------- BANNER DE AVISO ---------- #
+    SHOW_WARNING = True
+    WARNING_MESSAGE = "<strong>Informação Importante</strong> - Os resultados obtidos pelos agentes podem não ser perfeitos, atente-se para ver se eles fazem sentido. Lembre-se, a intenção da ferramenta não é substituir o autor e seu estilo de escrita, mas ser um revisor aliado para aprimorar a escrita do TCC."
 
-if SHOW_WARNING:
-    st.markdown(f"""
-    <div style="
-        background: linear-gradient(90deg, #FFF3CD 0%, #FFEAA7 100%);
-        border: 1px solid #FFC107;
-        color: #856404;
-        padding: 12px 20px;
-        border-radius: 8px;
-        margin-bottom: 25px;
-        display: flex;
-        align-items: center;
-        font-size: 0.95rem;
-    ">
-        <span style="font-size: 1.2rem; margin-right: 10px;">⚠️</span>
-        <div style="flex-grow: 1;">{WARNING_MESSAGE}</div>
-        <button onclick="this.parentElement.style.display='none'" 
-                style="
-                    background: none;
-                    border: none;
-                    color: #856404;
-                    font-size: 1.2rem;
-                    cursor: pointer;
-                    padding: 0 5px;
-                "
-    </div>
-    """, unsafe_allow_html=True)
+    if SHOW_WARNING:
+        st.markdown(f"""
+        <div style="
+            background: linear-gradient(90deg, #FFF3CD 0%, #FFEAA7 100%);
+            border: 1px solid #FFC107;
+            color: #856404;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+        ">
+            <span style="font-size: 1.2rem; margin-right: 10px;">⚠️</span>
+            <div style="flex-grow: 1;">{WARNING_MESSAGE}</div>
+        </div>
+        """, unsafe_allow_html=True)
 
     # ---------- HERO ---------- #
     st.markdown(
@@ -152,7 +142,7 @@ if SHOW_WARNING:
         )
 
 
-# ====================== ABOUT ====================== #
+# ====================== ABOUT (AGORA FORA DA HOME) ====================== #
 def show_about_page():
     st.markdown("## ℹ️ Sobre o ARAMIS")
     st.caption("Plataforma inteligente de apoio à escrita acadêmica")
@@ -194,7 +184,7 @@ def show_about_page():
             st.write("- Pablo Kauan")
 
 
-# ====================== PROFILE ====================== #
+# ====================== PROFILE (AGORA FORA DA HOME) ====================== #
 def show_profile_page():
     st.markdown("## 👤 Meu Perfil")
     st.markdown("<br>", unsafe_allow_html=True)
@@ -241,17 +231,16 @@ def show_main_app():
         st.session_state["current_view"] = "home"
 
     view = st.session_state["current_view"]
-
-    if view == "home":
+    if view == "request":
+        st.switch_page("pages/request_page.py")
+    elif view == "analyses":
+        st.switch_page("pages/analysis_page.py")
+    elif view == "home":
         show_home_page()
     elif view == "profile":
         show_profile_page()
     elif view == "about":
         show_about_page()
-    elif view == "request":
-        st.switch_page("pages/request_page.py")
-    elif view == "analyses":
-        st.switch_page("pages/analisis_page.py")
     else:
         show_home_page()
 

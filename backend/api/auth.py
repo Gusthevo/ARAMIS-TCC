@@ -23,9 +23,11 @@ async def register_user(request: Request):
     if not all([username, email, password]):
         raise HTTPException(status_code=400, detail="Todos os dados devem estar obrigatoriamente preenchidos")
     
-    if not "@" in email or ".co" not in email:
+
+    # Regex simples para validar formato de email
+    if not re.match(r"^[^@]+@[^@]+\.[^@]+$", email):
         raise HTTPException(status_code=400, detail="Email inválido.")
-    
+
 
     if not re.match(r'^(?=.*[A-Z])(?=.*[\W_]).{8,}$', password):
         raise HTTPException(status_code=400, detail="A senha deve ter no mínimo 8 caracteres, uma letra maiúscula e um símbolo especial.")

@@ -91,26 +91,23 @@ df = pd.DataFrame(corrections)
 df["created_at"] = pd.to_datetime(df["created_at"]).dt.strftime("%d/%m/%Y %H:%M")
 
 # -------------------------------------------------------------------------
-# 6. LISTAGEM EM CARDS
+# 6. LISTAGEM EM CARDS (TRANSFORMADA EM LINHAS)
 # -------------------------------------------------------------------------
 for _, row in df.iterrows():
-    with st.container():
-        st.markdown(
-            """
-            <div class="card">
-            """,
-            unsafe_allow_html=True
-        )
-
+    # O border=True é necessário para o CSS identificar o item
+    with st.container(border=True):
         col1, col2, col3, col4 = st.columns([5, 2, 2, 1])
 
+        # Coluna 1: Título da Análise
         col1.markdown(f"### {row['title']}")
+        
+        # Coluna 2: Seção
         col2.markdown(f"**Seção**<br>{row['section']}", unsafe_allow_html=True)
+        
+        # Coluna 3: Data de Criação
         col3.markdown(f"**Criado em**<br>{row['created_at']}", unsafe_allow_html=True)
 
-        if col4.button("👁 Ver", key=f"view_{row['id']}"):
+        # Coluna 4: Botão de Visualização
+        if col4.button("👁 Ver", key=f"view_{row['id']}", use_container_width=True):
             st.session_state["selected_analysis"] = row.to_dict()
             st.switch_page("pages/details_page.py")
-
-        st.markdown("</div>", unsafe_allow_html=True)
-        st.write("")  # espaçamento entre cards
